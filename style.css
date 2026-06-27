@@ -36,6 +36,7 @@ body {
     transition: background 0.8s cubic-bezier(0.4, 0, 0.2, 1), color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* ========== CURSOR ========== */
 .cursor-lens {
     width: 100px;
     height: 100px;
@@ -54,6 +55,7 @@ body {
     backdrop-filter: invert(1) blur(4px);
 }
 
+/* ========== SCROLL PROGRESS ========== */
 .scroll-progress {
     position: fixed;
     top: 2rem;
@@ -64,6 +66,7 @@ body {
     color: var(--text);
     z-index: 9000;
     letter-spacing: 0.05em;
+    text-align: right;
 }
 
 .scroll-progress .percent {
@@ -74,6 +77,7 @@ body {
     margin-bottom: 0.25rem;
 }
 
+/* ========== THEME TOGGLE ========== */
 .theme-toggle {
     position: fixed;
     top: 2rem;
@@ -101,6 +105,7 @@ body {
     transform: rotate(180deg);
 }
 
+/* ========== HERO ========== */
 .hero {
     min-height: 100vh;
     display: flex;
@@ -118,6 +123,8 @@ body {
     text-transform: uppercase;
     color: var(--gray);
     margin-bottom: 2rem;
+    /* leave room for fixed theme-toggle on the left */
+    padding-left: 1rem;
 }
 
 .hero-title-wrapper {
@@ -175,18 +182,14 @@ body {
     line-height: 1.4;
 }
 
-.education {
-    padding: 12rem 4rem;
-    background: var(--surface);
-}
-
+/* ========== SECTION SHARED ========== */
 .section-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     margin-bottom: 6rem;
     flex-wrap: wrap;
-    gap: 2rem;
+    gap: 1rem;
 }
 
 .section-number {
@@ -195,6 +198,8 @@ body {
     line-height: 1;
     color: var(--accent);
     opacity: 0.1;
+    /* prevent it from taking full row and pushing title down */
+    flex-shrink: 0;
 }
 
 .section-title {
@@ -202,6 +207,12 @@ body {
     font-size: clamp(3rem, 8vw, 6rem);
     line-height: 1;
     letter-spacing: -0.02em;
+}
+
+/* ========== EDUCATION ========== */
+.education {
+    padding: 12rem 4rem;
+    background: var(--surface);
 }
 
 .edu-list {
@@ -249,6 +260,7 @@ body {
     text-align: right;
 }
 
+/* ========== EXPERIENCE ========== */
 .experience {
     padding: 12rem 4rem;
     background: var(--bg);
@@ -263,7 +275,8 @@ body {
     padding: 4rem;
     margin-top: 6rem;
     position: relative;
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .exp-card::before {
@@ -287,6 +300,14 @@ body {
     border-color: var(--accent);
 }
 
+/* Ensure all child text inherits the hover color */
+.exp-card:hover .exp-role,
+.exp-card:hover .exp-meta,
+.exp-card:hover .exp-points,
+.exp-card:hover .edu-content p {
+    color: var(--black);
+}
+
 .exp-header {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -296,7 +317,7 @@ body {
 
 .exp-company {
     font-family: 'Archivo Black', sans-serif;
-    font-size: 3rem;
+    font-size: clamp(1.75rem, 4vw, 3rem);
     line-height: 1;
     margin-bottom: 0.5rem;
 }
@@ -305,16 +326,14 @@ body {
     font-size: 1.25rem;
     font-weight: 500;
     color: var(--gray);
-}
-
-.exp-card:hover .exp-role {
-    color: var(--black);
+    transition: color 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .exp-meta {
     text-align: right;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 0.875rem;
+    transition: color 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .exp-points {
@@ -369,6 +388,7 @@ body {
     border-radius: 50%;
 }
 
+/* ========== PROJECTS ========== */
 .projects-section-title {
     padding: 12rem 4rem 4rem;
     background: var(--surface);
@@ -472,12 +492,15 @@ body {
     align-items: center;
     gap: 0.5rem;
     transition: gap 0.3s ease;
+    margin-bottom: 0.5rem;
+    align-self: flex-start;
 }
 
 .project-link:hover {
     gap: 1rem;
 }
 
+/* ========== SKILLS ========== */
 .skills {
     padding: 12rem 4rem;
     background: var(--bg);
@@ -485,7 +508,7 @@ body {
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 1px;
     background: var(--text);
     max-width: 1400px;
@@ -521,6 +544,7 @@ body {
     opacity: 0.8;
 }
 
+/* ========== CONNECT ========== */
 .connect {
     padding: 12rem 4rem;
     background: var(--surface);
@@ -528,11 +552,13 @@ body {
 
 .connect-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 1px;
     background: var(--text);
     max-width: 1400px;
     margin-top: 6rem;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .connect-card {
@@ -570,6 +596,7 @@ body {
     letter-spacing: 0.15em;
 }
 
+/* ========== FOOTER ========== */
 .footer {
     padding: 6rem 4rem;
     background: var(--bg);
@@ -597,18 +624,16 @@ body {
     opacity: 0.2;
 }
 
+/* ========== SVG FILTER ========== */
 #gooey {
     visibility: hidden;
     position: absolute;
 }
 
+/* ========== TABLET (≤ 1024px) ========== */
 @media (max-width: 1024px) {
     .hero {
-        padding: 4rem 2rem;
-    }
-
-    .hero-title {
-        font-size: 8rem;
+        padding: 5rem 2rem 4rem;
     }
 
     .hero-title .line:nth-child(2) {
@@ -616,7 +641,16 @@ body {
         margin-right: 0;
     }
 
-    .education, .experience, .skills, .connect {
+    .hero-metadata {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        margin-top: 4rem;
+    }
+
+    .education,
+    .experience,
+    .skills,
+    .connect {
         padding: 8rem 2rem;
     }
 
@@ -624,17 +658,27 @@ body {
         padding: 8rem 2rem 4rem;
     }
 
+    .section-header {
+        margin-bottom: 4rem;
+    }
+
+    .section-number {
+        font-size: 5rem;
+    }
+
     .edu-item {
-        grid-template-columns: 1fr;
-        gap: 1rem;
+        grid-template-columns: 1fr 2fr;
+        gap: 1.5rem;
     }
 
     .edu-score {
+        grid-column: 2;
         text-align: left;
     }
 
     .exp-header {
         grid-template-columns: 1fr;
+        gap: 1rem;
     }
 
     .exp-meta {
@@ -642,18 +686,19 @@ body {
     }
 
     .project-card {
-        width: 400px;
+        width: 420px;
     }
 
     .connect-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .section-number {
-        font-size: 4rem;
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
+/* ========== MOBILE (≤ 768px) ========== */
 @media (max-width: 768px) {
     body {
         cursor: auto;
@@ -663,36 +708,205 @@ body {
         display: none;
     }
 
-    .hero-title {
-        font-size: 4rem;
-    }
-
-    .section-title {
-        font-size: 3rem;
-    }
-
+    /* Fixed UI elements — tighter on mobile */
     .scroll-progress {
         top: 1rem;
         right: 1rem;
+        font-size: 0.75rem;
+    }
+
+    .scroll-progress .percent {
+        font-size: 1.25rem;
     }
 
     .theme-toggle {
         top: 1rem;
         left: 1rem;
+        width: 44px;
+        height: 44px;
+    }
+
+    /* Hero */
+    .hero {
+        padding: 5rem 1.25rem 3rem;
+        min-height: 100svh; /* use svh to avoid mobile browser chrome issues */
+    }
+
+    .hero-label {
+        font-size: 0.625rem;
+        letter-spacing: 0.1em;
+        padding-left: 0;
+        margin-top: 1rem;
+    }
+
+    .hero-title-wrapper {
+        margin-bottom: 2rem;
+    }
+
+    .hero-title {
+        font-size: clamp(3rem, 18vw, 5rem);
+    }
+
+    .hero-title .line:nth-child(2) {
+        text-align: left;
+        margin-right: 0;
+    }
+
+    .hero-metadata {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-top: 2.5rem;
+    }
+
+    .meta-value {
+        font-size: 0.875rem;
+    }
+
+    /* Section shared */
+    .section-header {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 0.75rem;
+        margin-bottom: 3rem;
+    }
+
+    .section-number {
+        font-size: 3rem;
+        opacity: 0.08;
+        line-height: 1;
+        /* pin it so it doesn't push title onto next line */
+        flex-basis: auto;
+        flex-shrink: 0;
+    }
+
+    .section-title {
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
+
+    /* Education */
+    .education {
+        padding: 5rem 1.25rem;
+    }
+
+    .edu-item {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        padding: 2rem 0;
+    }
+
+    .edu-item:hover {
+        padding-left: 0.75rem;
+    }
+
+    .edu-score {
+        text-align: left;
+        grid-column: auto;
+    }
+
+    /* Experience */
+    .experience {
+        padding: 5rem 1.25rem;
+    }
+
+    .exp-card {
+        padding: 2rem 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .exp-company {
+        font-size: clamp(1.5rem, 6vw, 2.5rem);
+    }
+
+    .exp-role {
+        font-size: 1rem;
+    }
+
+    .exp-meta {
+        font-size: 0.75rem;
+    }
+
+    .exp-points li {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Projects */
+    .projects-section-title {
+        padding: 5rem 1.25rem 3rem;
     }
 
     .project-card {
-        width: 300px;
-        height: 60vh;
+        width: 280px;
+        height: auto;
+        min-height: 55vh;
+        padding: 2rem 1.5rem;
+    }
+
+    .project-title-card {
+        font-size: 1.75rem;
+    }
+
+    .project-desc {
+        font-size: 0.875rem;
+    }
+
+    /* Skills */
+    .skills {
+        padding: 5rem 1.25rem;
     }
 
     .skills-grid {
         grid-template-columns: 1fr;
+        margin-top: 3rem;
+    }
+
+    /* Connect */
+    .connect {
+        padding: 5rem 1.25rem;
+    }
+
+    .connect-grid {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 3rem;
+    }
+
+    .connect-card {
+        min-height: 180px;
+        padding: 2.5rem 1.5rem;
+    }
+
+    .connect-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 3rem 1.25rem;
     }
 
     .footer-content {
         flex-direction: column;
-        gap: 2rem;
+        gap: 1.5rem;
         align-items: flex-start;
+    }
+
+    .footer-year {
+        font-size: 2.5rem;
+    }
+}
+
+/* ========== VERY SMALL (≤ 390px) ========== */
+@media (max-width: 390px) {
+    .hero-metadata {
+        grid-template-columns: 1fr;
+    }
+
+    .connect-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+        font-size: clamp(2.5rem, 20vw, 4rem);
     }
 }

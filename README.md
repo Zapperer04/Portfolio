@@ -1,46 +1,102 @@
-# Kaustav Kumar — Digital Architect Portfolio
+# kaustav kumar — portfolio
 
-A high-performance, cinematic personal portfolio website designed for a Creative Technologist. This project utilizes advanced motion libraries to create an immersive user experience, featuring smooth scrolling, liquid distortion effects, and a sticky horizontal project gallery.
+Personal portfolio site. Vanilla HTML/CSS/JS, no frameworks.
 
-## 🌟 Features
+**Live:** _deploy and add link here_
 
-* **Cinematic Smooth Scroll:** Implemented using [Lenis](https://lenis.studio/) for a "buttery" friction feel.
-* **Horizontal Scroll Vault:** A sticky, calculated horizontal scroll section for showcasing projects.
-* **Liquid Distortion:** SVG-based typography distortion on the hero section.
-* **Custom Lens Cursor:** A physics-based cursor that inverts colors and distorts backgrounds.
-* **Responsive Design:** Fully optimized for desktop and mobile (complex animations disable gracefully on touch devices).
-* **Performance First:** Built with lightweight CSS and optimized GSAP animations.
+---
 
-## 🛠 Tech Stack
+## Stack
 
-* **HTML5 / CSS3** (Swiss/Brutalist Design Style)
-* **JavaScript (ES6+)**
-* **GSAP** (GreenSock Animation Platform) + ScrollTrigger
-* **Lenis** (Smooth Scrolling Library)
+| Layer | Library / Tech |
+|---|---|
+| Scroll | [Lenis](https://github.com/studio-freight/lenis) v1.0.29 — smooth scroll |
+| Animation | [GSAP](https://gsap.com/) v3.12.5 + ScrollTrigger |
+| Fonts | Archivo Black · Space Grotesk · IBM Plex Mono (Google Fonts) |
+| Build | None — plain static files |
 
-## 🚀 Usage
+---
 
-1.  Clone the repository:
-    ```bash
-    git clone [https://github.com/Zapperer04/portfolio-v5.git](https://github.com/Zapperer04/portfolio-v5.git)
-    ```
-2.  Open `index.html` in your browser.
-3.  **Note:** For the best experience, run it using a local server (like VS Code's "Live Server" extension) to ensure all assets load correctly, though it works as a static file too.
+## Structure
 
-## 📂 Structure
+```
+portfolio/
+├── index.html     # markup + section structure
+├── style.css      # all styles, CSS variables, responsive breakpoints
+└── script.js      # Lenis, GSAP animations, dynamic project cards, cursor
+```
 
-The project is currently contained within a single HTML file for ease of deployment. 
-- `index.html`: The main HTML structure of the portfolio.
-- `style.css`: Contains all the styles, including animations and responsive design.
-- `script.js`: Handles all the dynamic behavior, animations, and interactivity.
+No build step, no bundler, no dependencies to install.
 
-## 🎨 Customization
+---
 
-To update the data, navigate to the `<script>` section in `index.html`:
-* **Projects:** Edit the `projectsData` array.
-* **Links:** Update the `href` attributes in the Connect section.
-* **Resume/Certificate:** Update the Google Drive link in the Experience section.
+## Sections
 
-## 📄 License
+- **Hero** — name, tagline, metadata grid, distortion effect on title hover
+- **Education** — timeline with scroll-triggered slide-in
+- **Experience** — Vodafone Idea · PwC Launchpad, hover fill animation
+- **Projects** — horizontal scroll carousel (GSAP pinned scrub), dynamically rendered from `projectsData` array in `script.js`
+- **Capabilities** — 6 skill categories, 3-col grid, accent hover
+- **Connect** — resume, LinkedIn, GitHub, email
+- **Footer** — auto-updating year
 
-© 2026 Kaustav Kumar. All Rights Reserved.
+---
+
+## Running locally
+
+```bash
+# Any static file server works
+npx serve .
+
+# or
+python3 -m http.server 8080
+```
+
+Then open `http://localhost:8080`.
+
+> **Note:** Opening `index.html` directly via `file://` will break Google Fonts. Use a local server.
+
+---
+
+## Adding / editing projects
+
+Projects are driven by the `projectsData` array in `script.js`. Add an object to add a card:
+
+```js
+{
+    tag: 'CATEGORY LABEL',       // small caps label above title
+    title: 'Project Name',
+    desc: 'One paragraph description.',
+    tech: ['React', 'Flask'],    // rendered as bordered tags
+    link: 'https://...'          // "VIEW PROJECT →" target
+}
+```
+
+Cards are injected into `#projectsContainer` at runtime. GSAP recalculates the horizontal scroll width automatically.
+
+---
+
+## Theming
+
+CSS custom properties in `:root` and `[data-theme="dark"]`:
+
+```css
+--bg        /* page background     */
+--text      /* primary text        */
+--surface   /* alternate sections  */
+--accent    /* green highlight     */
+```
+
+Toggle is wired to the `L / D` button (top-left). Swap `--accent` values in both blocks to change the highlight color globally.
+
+---
+
+## Responsive breakpoints
+
+| Breakpoint | Layout changes |
+|---|---|
+| `≤ 1024px` | Hero single-col metadata, skills 2-col, connect 2-col |
+| `≤ 768px` | Mobile padding, single-col skills, cursor disabled, `100svh` hero |
+| `≤ 390px` | Single-col metadata and connect |
+
+---

@@ -38,27 +38,31 @@ function animateCursor() {
     lensX += (cursorX - lensX) * 0.15;
     lensY += (cursorY - lensY) * 0.15;
 
-    cursorLens.style.transform = `translate(${lensX - 50}px, ${lensY - 50}px)`;
+    if (cursorLens) {
+        cursorLens.style.transform = `translate(${lensX - 50}px, ${lensY - 50}px)`;
+    }
     requestAnimationFrame(animateCursor);
 }
 animateCursor();
 
-const interactiveElements = document.querySelectorAll(
-    'a, button, .edu-item, .exp-card, .project-card, .skill-category, .connect-card'
-);
-
-interactiveElements.forEach(el => {
+// Attach cursor hover to a single element (called for static AND dynamic elements)
+function attachCursorEvents(el) {
+    if (!cursorLens) return;
     el.addEventListener('mouseenter', () => cursorLens.classList.add('active'));
     el.addEventListener('mouseleave', () => cursorLens.classList.remove('active'));
-});
+}
+
+const staticInteractiveElements = document.querySelectorAll(
+    'a, button, .edu-item, .exp-card, .skill-category, .connect-card'
+);
+staticInteractiveElements.forEach(attachCursorEvents);
 
 // ================= SCROLL PROGRESS =================
 const scrollProgress = document.querySelector('.scroll-progress .percent');
-lenis.on('scroll', ScrollTrigger.update);
 
 lenis.on('scroll', (e) => {
     const progress = Math.round(e.progress * 100);
-    scrollProgress.textContent = `${progress}%`;
+    if (scrollProgress) scrollProgress.textContent = `${progress}%`;
 });
 
 // ================= THEME TOGGLE =================
@@ -78,14 +82,13 @@ themeToggle.addEventListener('click', () => {
 
 // ================= HERO DISTORTION =================
 const heroTitle = document.getElementById('heroTitle');
-let distortionAmount = 0;
 
 heroTitle.addEventListener('mousemove', (e) => {
     const rect = heroTitle.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
     const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
 
-    distortionAmount = Math.sqrt(x * x + y * y) * 20;
+    const distortionAmount = Math.sqrt(x * x + y * y) * 20;
 
     gsap.to(heroTitle, {
         '--distort': distortionAmount,
@@ -105,11 +108,32 @@ heroTitle.addEventListener('mouseleave', () => {
 // ================= PROJECTS =================
 const projectsData = [
     {
-        tag: 'PATENT PUBLISHED',
+        tag: 'DISTRIBUTED AI PLATFORM',
+        title: 'ScaleFlow',
+        desc: 'Architected a distributed AI document intelligence platform featuring fault-tolerant task orchestration, semantic retrieval pipelines, lease-based worker scheduling, automated recovery mechanisms, and real-time observability dashboards for large-scale document processing workloads.',
+        tech: ['Flask', 'React', 'Redis', 'PostgreSQL', 'Qdrant', 'Docker', 'RAG', 'Distributed Systems'],
+        link: 'https://github.com/Zapperer04/ScaleFlow'
+    },
+    {
+        tag: 'PATENT-PUBLISHED PLATFORM',
         title: 'Bhoomi Mitra',
-        desc: 'Multilingual farmer-assist platform delivering MSP, weather insights, government schemes, and crop advisory through a structured chatbot with API-driven data integration.',
-        tech: ['Python', 'Flask', 'NLP', 'APIs', 'Frontend'],
-        link: 'https://github.com/Zapperer04/Bhoomi-Mitra'
+        desc: 'Designed and developed a multilingual agricultural assistance platform that aggregates government schemes, weather intelligence, MSP data, and crop advisory services into a unified interface. Implemented scalable API integration pipelines and user-centric workflows to improve accessibility for farmers.',
+        tech: ['HTML', 'CSS', 'JavaScript', 'Flask', 'Rule-based Chatbot', 'SQLAlchemy', 'JWT Authentication'],
+        link: 'https://bhoomi-mitra-rose.vercel.app/'
+    },
+    {
+        tag: 'REPOSITORY DISCOVERY PLATFORM',
+        title: 'RepoRadar',
+        desc: 'Developed a repository discovery and analytics platform leveraging GitHub APIs to identify, rank, and filter repositories based on popularity, activity metrics, and relevance. Implemented dynamic search, sorting, and real-time data visualization features.',
+        tech: ['React', 'GitHub API', 'JavaScript', 'REST APIs'],
+        link: 'https://goat-repo-finder.vercel.app/'
+    },
+    {
+        tag: 'SECURE URL PLATFORM',
+        title: 'LinkFort',
+        desc: 'A modern URL shortening service with built-in 3-layer threat detection that protects users from phishing, malware, and malicious links. Create short, safe, and trackable links with advanced security features.',
+        tech: ['React', 'Flask', 'Docker', 'Redis', 'PostgreSQL', 'JWT Authentication', 'Threat Detection'],
+        link: 'https://linkfort-iota.vercel.app/'
     },
     {
         tag: 'PRODUCTIVITY SYSTEM',
@@ -119,31 +143,10 @@ const projectsData = [
         link: 'https://github.com/Zapperer04/Doctor-s-Day-Planner'
     },
     {
-        tag: 'REACT TOOL',
-        title: 'Goat Repo Finder',
-        desc: 'GitHub repository discovery tool that filters and ranks repositories using GitHub API based on stars, activity, and relevance metrics.',
-        tech: ['React', 'GitHub API', 'JavaScript'],
-        link: 'https://github.com/Zapperer04/Goat-Repo-Finder'
-    },
-    {
-        tag: 'FULL-STACK APPLICATION',
-        title: 'LinkFort',
-        desc: 'Link management platform for storing, organizing, and accessing resources efficiently through a structured interface.',
-        tech: ['React', 'Node.js', 'Database'],
-        link: 'https://github.com/Zapperer04/Linkfort'
-    },
-    {
-        tag: 'SYSTEM DESIGN',
-        title: 'ScaleFlow',
-        desc: 'System design project focused on scalable workflows, modular architecture, and performance-oriented design thinking.',
-        tech: ['System Design', 'Architecture', 'Scalability'],
-        link: 'https://github.com/Zapperer04/ScaleFlow'
-    },
-    {
         tag: 'HACKATHON PROJECT',
         title: 'Red Sky Report',
-        desc: 'Real-time emergency alert system enabling disaster reporting and coordination with location-aware notifications.',
-        tech: ['React', 'Node.js', 'Firebase', 'Maps API'],
+        desc: 'A web-based application that provides real-time weather and temperature updates, alongside an interactive 3D model of Mars.',
+        tech: ['HTML', 'CSS', 'JavaScript', 'API'],
         link: 'https://github.com/Zapperer04/Red-Sky-Report'
     }
 ];
@@ -171,6 +174,9 @@ projectsData.forEach(project => {
     `;
 
     projectsContainer.appendChild(card);
+
+    // Attach cursor events to dynamically created cards
+    attachCursorEvents(card);
 });
 
 // ================= GSAP SCROLL =================
@@ -197,7 +203,7 @@ gsap.to(projectsScrollContainer, {
     }
 });
 
-// ================= ANIMATIONS =================
+// ================= SCROLL ANIMATIONS =================
 gsap.utils.toArray('.edu-item').forEach((item, i) => {
     gsap.from(item, {
         scrollTrigger: {
@@ -213,16 +219,19 @@ gsap.utils.toArray('.edu-item').forEach((item, i) => {
     });
 });
 
-gsap.from('.exp-card', {
-    scrollTrigger: {
-        trigger: '.exp-card',
-        start: 'top 80%',
-        toggleActions: 'play none none reverse'
-    },
-    y: 100,
-    opacity: 0,
-    duration: 1.2,
-    ease: 'power3.out'
+gsap.utils.toArray('.exp-card').forEach((card, i) => {
+    gsap.from(card, {
+        scrollTrigger: {
+            trigger: card,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse'
+        },
+        y: 100,
+        opacity: 0,
+        duration: 1.2,
+        ease: 'power3.out',
+        delay: i * 0.15
+    });
 });
 
 gsap.utils.toArray('.skill-category').forEach((category, i) => {
@@ -259,10 +268,11 @@ window.addEventListener('resize', () => {
     ScrollTrigger.refresh();
 });
 
-// ================= DYNAMIC CONTENT ON LOAD =================
+// ================= FOOTER YEAR =================
 document.addEventListener('DOMContentLoaded', () => {
-    // Update Footer Year
     const currentYear = new Date().getFullYear();
-    document.getElementById('footer-year-main').textContent = currentYear;
-    document.getElementById('footer-year-corner').textContent = currentYear;
+    const yearMain = document.getElementById('footer-year-main');
+    const yearCorner = document.getElementById('footer-year-corner');
+    if (yearMain) yearMain.textContent = currentYear;
+    if (yearCorner) yearCorner.textContent = currentYear;
 });
