@@ -427,9 +427,16 @@ body {
     padding: 3rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: none;
+}
+
+/* Top content block grows, pushing link to bottom while respecting card padding */
+.project-card > div:first-child {
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
 }
 
 .project-card:hover {
@@ -464,7 +471,11 @@ body {
     font-size: 1rem;
     line-height: 1.6;
     color: var(--gray);
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .project-tech {
@@ -492,8 +503,10 @@ body {
     align-items: center;
     gap: 0.5rem;
     transition: gap 0.3s ease;
-    margin-bottom: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--text);
     align-self: flex-start;
+    width: 100%;
 }
 
 .project-link:hover {
@@ -838,8 +851,14 @@ body {
     .project-card {
         width: 280px;
         height: auto;
-        min-height: 55vh;
+        min-height: unset;
         padding: 2rem 1.5rem;
+    }
+
+    /* on auto-height cards the content div shouldn't flex-grow */
+    .project-card > div:first-child {
+        flex: unset;
+        overflow: visible;
     }
 
     .project-title-card {
